@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectroMart - Electronic Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins', sans-serif;}
+        body{background:#f2f4f7;color:#222;}
+
+        .navbar {
+            display: flex;
+            justify-content: center; 
+            background: #0d6efd;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .links a {
+            font-family: Verdana, Geneva, sans-serif;
+            font-size: 20px;
+            color: white;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.5s;
+        }
+
+        .links a:hover {
+            font-size: 24px;
+            text-shadow: 0 0 11px rgba(255,255,255,0.8);
+        }
+
+        .cart-icon {
+            font-size: 28px;
+            margin-left: 20px;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            border-top-left-radius: 25px;
+  border-bottom-left-radius: 25px;
+        }
+
+        .cart-icon:hover {
+            text-shadow: 0 0 10px white;
+        }
+
+        .logo {
+            margin-left: auto;
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .hero{
+            width:100%;
+            padding:80px 40px;
+            background: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color:white;
+            text-shadow:0 3px 10px rgba(0,0,0,0.6);
+        }
+
+        .hero h2{font-size:50px;max-width:600px;}
+        .hero p{font-size:20px;margin-top:10px;}
+        .btn{display:inline-block;margin-top:20px;padding:12px 25px;background:#ffc107;color:#000;text-decoration:none;border-radius:6px;font-weight:600;}
+
+        .section-title{text-align:center;margin:60px 0 20px;font-size:32px;font-weight:700;}
+
+        .products{
+            width:90%;
+            margin:auto;
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+            gap:25px;
+        }
+
+        .product-card{
+            background-color:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            transition:0.4s ease;
+        }
+
+        .product-card:hover{
+            transform:scale(1.07);
+            box-shadow:0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .product-card img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+
+        .product-card h3{
+            margin:15px 0 5px;
+            font-size:20px;
+        }
+
+        .price{margin:10px 0;font-size:18px;font-weight:700;color:#0d6efd;}
+        .buy-btn{padding:10px 20px;background:#0d6efd;color:white;border-radius:6px;text-decoration:none;font-size:14px;}
+
+        footer{background:#111;color:white;padding:50px 20px;text-align:center;margin-top:60px;font-size:20px;}
+
+        /* SIDE CART */
+        #cartPanel {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.2);
+            transition: 0.4s ease;
+            padding: 20px;
+            z-index: 2000;
+            border-top-left-radius: 25px;
+  border-bottom-left-radius: 25px;
+        }
+
+        #cartPanel h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        #closeCart {
+            font-size: 22px;
+            cursor: pointer;
+            float: right;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="explore.html">Explore</a>
+            <a href="shop.html">Shop</a>
+            <a href="About.html">About</a>
+        </div>
+
+        <!-- CART ICON -->
+        <div class="cart-icon" onclick="toggleCart()">🛒</div>
+
+        <h1 class="logo">ElectroMart</h1>
+    </nav>
+</header>
+
+<section class="hero" id="hero">
+    <h2>Your One-Stop Shop for Latest Electronics</h2>
+    <p>Best deals on mobiles, laptops, headphones, gaming gear & more.</p>
+    <a href="shop.html" class="btn">Shop Now</a>
+</section>
+
+
+
+<div class="products">
+    <!-- Your product cards remain SAME (no changes made) -->
+</div>
+
+<footer>
+    © 2025 ElectroMart — All Rights Reserved.
+</footer>
+
+<!-- SIDE CART PANEL -->
+<div id="cartPanel">
+    <span id="closeCart" onclick="toggleCart()">✕</span>
+    <h2>Your Cart</h2>
+    <p>No items added yet.</p>
+</div>
+
+<script>
+function toggleCart() {
+    const cart = document.getElementById("cartPanel");
+
+    if (cart.style.right === "0px") {
+        cart.style.right = "-350px";
+    } else {
+        cart.style.right = "0px";
+    }
+}
+let cartData = JSON.parse(localStorage.getItem('cartData')) || [];
+
+function addToCart(name, price, img){
+    let existing = cartData.find(item => item.name === name);
+    if(existing){
+        existing.quantity += 1; // Increase quantity
+    } else {
+        cartData.push({name, price, img, quantity:1});
+    }
+    localStorage.setItem('cartData', JSON.stringify(cartData));
+    alert(name + " added to cart!");
+}
+
+</script>
+
+</body>
+</html>

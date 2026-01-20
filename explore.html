@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - ElectroMart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+        body{
+            background:#f2f4f7;
+            background:url('backk.jpg') center/cover fixed no-repeat;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:center;
+            background:#0d6efd;
+            padding:20px 40px;
+            position:sticky;
+            top:0;
+            z-index:999;
+        }
+        .links{display:flex; gap:30px;}
+        .links a{
+            font-size:20px;
+            font-family:Verdana, Geneva, sans-serif;
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+            transition:0.3s;
+        }
+        .links a:hover{
+            font-size:23px;
+            text-shadow:0 0 10px white;
+        }
+        .logo{
+            margin-left:auto;
+            color:white;
+            font-size:28px;
+            font-weight:700;
+        }
+
+        /* HERO */
+        .hero{
+            padding:70px 20px;
+            text-align:center;
+            background:#0d6efd;
+            color:white;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+        }
+        .hero h1{font-size:45px;}
+        .hero p{font-size:20px;margin-top:10px;}
+
+        /* GUIDE BOXES */
+        .guide-container{
+            width:90%;
+            margin:40px auto;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:25px;
+        }
+
+        .guide-box{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+        .guide-box:hover{
+            transform:translateY(-10px);
+            box-shadow:0 6px 20px rgba(255,255,255,0.7);
+        }
+        .guide-box h2{
+            font-size:24px;
+            margin-bottom:10px;
+            color:#0d6efd;
+        }
+        .guide-box p{
+            margin-top:10px;
+            font-size:16px;
+            line-height:26px;
+            color:#444;
+        }
+
+        /* FOOTER */
+        footer{
+            background:#111;
+            color:white;
+            text-align:center;
+            padding:25px;
+            margin-top:50px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+    </div>
+    <h1 class="logo">ElectroMart</h1>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Explore ElectroMart</h1>
+    <p>Learn how to browse, order, checkout and track your products easily.</p>
+</section>
+
+<!-- GUIDE SECTIONS -->
+<div class="guide-container">
+
+    <div class="guide-box">
+        <h2>1. How to Explore Products</h2>
+        <p>Go to the <b>Shop</b> page and browse categories like laptops, gaming PCs, graphics cards, and accessories. Each product includes images, specs, and price.</p>
+    </div>
+
+    <div class="guide-box">
+        <h2>2. How to Add Items to Cart</h2>
+        <p>Open any product and click on <b>Add to Cart</b>. Your selected items will appear in your cart, where you can edit quantity or remove items anytime.</p>
+    </div>
+
+    <div class="guide-box">
+        <h2>3. How to Checkout</h2>
+        <p>Go to the <b>Cart</b> page and press <b>Checkout</b>. Enter your name, address, and payment details. Review your order before confirming your purchase.</p>
+    </div>
+
+    <div class="guide-box">
+        <h2>4. How to Track Your Order</h2>
+        <p>Once your order is placed, you will receive a tracking number. Go to the <b>Order History</b> page in your account to check delivery status anytime.</p>
+    </div>
+
+    <div class="guide-box">
+        <h2>5. Returns & Refunds</h2>
+        <p>If you receive a damaged or wrong product, you can request a return within 7 days. Refunds will be processed within 3–5 business days.</p>
+    </div>
+
+    <div class="guide-box">
+        <h2>6. Customer Support</h2>
+        <p>If you need help, contact our support team from the <b>Contact Us</b> page. We reply within 24 hours and solve all issues quickly.</p>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 ElectroMart — All Rights Reserved
+</footer>
+
+</body>
+</html>

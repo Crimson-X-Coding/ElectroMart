@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - ElectroMart</title>
+<style>
+body{font-family:'Poppins',sans-serif;margin:0;padding:0;background:#f2f4f7;}
+h2{text-align:center;margin:20px;}
+.cart-item{display:flex;align-items:center;justify-content:space-between;margin:10px;background:white;padding:10px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.cart-item img{width:80px;height:80px;border-radius:10px;}
+.qty input{width:50px;text-align:center;}
+.checkout-btn{display:block;margin:20px auto;padding:15px 30px;background:#0d6efd;color:white;border:none;border-radius:25px;font-size:18px;}
+.total-price{text-align:right;margin-right:20px;font-size:18px;font-weight:bold;}
+.payment-methods{display:flex;justify-content:center;margin-top:10px;gap:15px;}
+.payment-methods div{padding:10px 20px;background:white;border-radius:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+form{width:90%;max-width:500px;margin:20px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+form input{width:100%;padding:10px;margin:5px 0;border-radius:6px;border:1px solid #ccc;}
+</style>
+</head>
+<body>
+<h2>Your Checkout</h2>
+
+<div id="cart-items"></div>
+<div class="total-price" id="total-price">Total: $0</div>
+
+<form>
+    <h3>Billing Details</h3>
+    <input type="text" placeholder="Full Name" required>
+    <input type="text" placeholder="Last Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="text" placeholder="Address" required>
+    <input type="text" placeholder="Country" required>
+    <input type="text" placeholder="Post Code" required>
+    <input type="text" placeholder="Phone Number" required>
+</form>
+
+<div class="payment-methods">
+    <div>Google Pay</div>
+    <div>Apple Pay</div>
+    <div>Cash on Delivery</div>
+</div>
+
+<a href="thankyou.html"><button class="checkout-btn">Checkout</button></a>
+
+<script>
+let cartData = JSON.parse(localStorage.getItem('cart')) || [];
+const cartItemsDiv = document.getElementById('cart-items');
+const totalPriceDiv = document.getElementById('total-price');
+
+function updateCart(){
+    cartItemsDiv.innerHTML = '';
+    let total = 0;
+    cartData.forEach((item, index)=>{
+        const itemDiv = document.createElement('div');
+        itemDiv.classList.add('cart-item');
+        itemDiv.innerHTML = `
+            <img src="${item.img}">
+            <div>${item.name} - $${item.price}</div>
+            <div class="qty">
+                Qty: <input type="number" min="1" value="${item.qty}" onchange="changeQty(${index}, this.value)">
+            </div>
+            <div>$${item.price*item.qty}</div>
+        `;
+        cartItemsDiv.appendChild(itemDiv);
+        total += item.price*item.qty;
+    });
+    totalPriceDiv.innerText = "Total: $" + total;
+}
+
+function changeQty(index, value){
+    cartData[index].qty = parseInt(value);
+    localStorage.setItem('cart', JSON.stringify(cartData));
+    updateCart();
+}
+
+updateCart();
+</script>
+</body>
+</html>
